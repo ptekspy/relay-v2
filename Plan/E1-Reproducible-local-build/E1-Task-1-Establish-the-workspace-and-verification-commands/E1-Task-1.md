@@ -46,6 +46,7 @@ Add a repeatable regression check for the example. Record the command, environme
 - [E1-T2 · Restore the single-port reference journey](../E1-Task-2-Restore-the-single-port-reference-journey/E1-Task-2.md)
 - [E2-T2 · Implement validated contracts and event ordering](../../E2-Sessions-services-and-connections/E2-Task-2-Implement-validated-contracts-and-event-ordering/E2-Task-2.md)
 - [E3-T1 · Parse ports, names and saved projects](../../E3-Project-configuration-and-dependencies/E3-Task-1-Parse-ports-names-and-saved-projects/E3-Task-1.md)
+- [E4-T4 · Preserve the homepage intro](../../E4-Browser-and-terminal-setup/E4-Task-4-Preserve-the-homepage-intro/E4-Task-4.md)
 - [E25-T2 · Implement the deterministic chat fixture](../../E25-Compatibility-performance-and-release-checks/E25-Task-2-Implement-the-deterministic-chat-fixture/E25-Task-2.md)
 
 ## Reference

@@ -14,6 +14,8 @@ Build the local browser experience using bundled assets and the shared setup sta
 
 Local sharing works offline and without registration. Both interfaces consume the same plan and approval state. Hosted setup and paid checks arrive through adapters. Saving configuration and starting a session are separate user actions.
 
+The public homepage has its own [intro task](../E4-Task-4-Preserve-the-homepage-intro/E4-Task-4.md) and [visual reference](../../references/homepage/README.md). Keep direct setup usable without the simulated intro.
+
 ## Before you start
 
 Use the outputs below from the current branch or a verified equivalent. If an output is missing, follow its link to the unfinished prerequisite. A documented fixture can support parallel development while integration is pending.

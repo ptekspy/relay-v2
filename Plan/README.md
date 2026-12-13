@@ -2,7 +2,7 @@
 
 [Repository](../README.md) · [All tasks](Tasks.md) · [Contributor guide](Working-on-a-task.md) · [Open decisions](Decisions.md)
 
-The plan covers 25 launch epics and 78 tasks. **55 tasks** lead to the local preview. **23 additional tasks** cover the native receiver, Remote, accounts, cloud storage, Teams and final launch. The checkboxes inside each task are the source of completion status.
+The plan covers 25 launch epics and 79 tasks. **56 tasks** lead to the local preview. **23 additional tasks** cover the native receiver, Remote, accounts, cloud storage, Teams and final launch. The checkboxes inside each task are the source of completion status.
 
 ## Start three sessions today
 
@@ -12,6 +12,8 @@ The plan covers 25 launch epics and 78 tasks. **55 tasks** lead to the local pre
 
 [E25-T1 · Design the reference journeys and support matrix](E25-Compatibility-performance-and-release-checks/E25-Task-1-Design-the-reference-journeys-and-support-matrix/E25-Task-1.md) is also independent. Its scenario design can start whenever a session is free. Use the [task index](Tasks.md) to choose follow-on work by dependency.
 
+Once E1-T1 is ready, a separate session can implement [the homepage intro](E4-Browser-and-terminal-setup/E4-Task-4-Preserve-the-homepage-intro/E4-Task-4.md) using the [visual reference](references/homepage/README.md).
+
 ## Six-month local target
 
 Each row is an integration checkpoint with three suggested areas of ownership. The months are estimates. Start prerequisites early where necessary, particularly service selection, TCP joining and the browser capability experiment.
@@ -19,7 +21,7 @@ Each row is an integration checkpoint with three suggested areas of ownership. T
 | Month | Session A | Session B | Session C | Demonstration |
 | --- | --- | --- | --- | --- |
 | 1 | Bootstrap and configuration | Shared contracts and routing | Browser proof and chat fixture | Resolve three targets and demonstrate at least one extra browser signal. |
-| 2 | Browser and terminal setup | HTTP, streams, TCP and restart handling | Joining and live status | Restart the API while two clients keep using the other services. |
+| 2 | Homepage, browser setup and terminal setup | HTTP, streams, TCP and restart handling | Joining and live status | Restart the API while two clients keep using the other services. |
 | 3 | Browser controls | Diagnostic collection | Connection inspector and comparison | Identify the client where one message stopped appearing. |
 | 4 | Capture and storage | Ordering and reconstruction | Timeline and playback | Rewind without interrupting the live clients. |
 | 5 | Local search | Portable ZIP | Notes, markers and comments | Hand off an annotated failure that opens in a clean offline profile. |

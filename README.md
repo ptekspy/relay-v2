@@ -7,7 +7,8 @@ This repository starts with an implementation plan. The first working build is t
 ## Start here
 
 - [Product plan and six-month milestones](Plan/README.md)
-- [All 78 tasks and their prerequisites](Plan/Tasks.md)
+- [All 79 tasks and their prerequisites](Plan/Tasks.md)
+- [Homepage loading sequence with screenshots and a recording](Plan/references/homepage/README.md)
 - [How to pick up a task](Plan/Working-on-a-task.md)
 - [Open product decisions](Plan/Decisions.md)
 

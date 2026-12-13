@@ -19,6 +19,7 @@ This epic runs throughout development. Its early fixtures are available to other
 Use the outputs below from the current branch or a verified equivalent. If an output is missing, follow its link to the unfinished prerequisite. A documented fixture can support parallel development while integration is pending.
 
 - [E1-T3 · Build and rehearse an offline installation kit](../../E1-Reproducible-local-build/E1-Task-3-Build-and-rehearse-an-offline-installation-kit/E1-Task-3.md) — Produce an offline setup recipe for the baseline on a documented operating system and CPU architecture.
+- [E4-T4 · Preserve the homepage intro](../../E4-Browser-and-terminal-setup/E4-Task-4-Preserve-the-homepage-intro/E4-Task-4.md) — Supply a locally testable public entry and visual regression checks.
 - [E9-T3 · Verify dashboard parity during lifecycle changes](../../E9-Live-host-dashboard/E9-Task-3-Verify-dashboard-parity-during-lifecycle-changes/E9-Task-3.md) — Make service and consumer status understandable in a terminal-only session and confirm both host surfaces agree.
 - [E17-T3 · Rehearse cross-machine failure handoff](../../E17-Portable-Replay-export-and-import/E17-Task-3-Rehearse-cross-machine-failure-handoff/E17-Task-3.md) — Prove a second developer can diagnose the same issue from the exported ZIP alone.
 - [E25-T3 · Measure compatibility and long-session limits](../E25-Task-3-Measure-compatibility-and-long-session-limits/E25-Task-3.md) — Establish repeatable latency, memory, recovery and storage measurements for actual supported clients.
@@ -31,6 +32,8 @@ Consult the [decision register](../../Decisions.md) for unsettled behaviour. Loc
 2. Run the two-client failure, service restart, live rewind, annotated search and ZIP handoff.
 3. Record schema upgrade and rollback behaviour.
 4. Use the explicit test entitlement for paid previews and label its scope in the release notes.
+
+Compare the locally served public homepage with the [desktop and phone sequence](../../references/homepage/README.md). Attach first-visit and docking evidence. Verify same-tab reload, Skip, Replay and reduced motion. The demo must work without any backend and stay off direct setup and invitation routes.
 
 ## Worked example
 
