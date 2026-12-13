@@ -20,6 +20,8 @@ Ready from the initial planning tree. This task has no prerequisites. Use its pr
 
 Consult the [decision register](../../Decisions.md) for unsettled behaviour. Locate existing equivalents of the proposed work area before creating new modules.
 
+The [workspace](../../../package.json) and [root commands](../../../README.md) now support the homepage. Extend the existing pnpm and Turbo setup. The CLI entry, smoke command and full acceptance checks remain open.
+
 ## Implementation steps
 
 1. Inspect the root before scaffolding.

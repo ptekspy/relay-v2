@@ -1,0 +1,465 @@
+/* Adapted from Relay (684be02) for the v2 homepage. See NOTICE. */
+@import "tailwindcss";
+/*
+ * Relay design system — inherits the Acme Systems foundation:
+ * dark canvas, zero radius, Inter + JetBrains Mono, spectrum accent
+ * (blue -> violet -> magenta) used for the three-dot relay motif.
+ *
+ * All colours are oklch tokens. Never hardcode colours in components.
+ */
+
+@theme inline {
+  --font-sans: var(--font-app), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-blue: var(--blue);
+  --color-violet: var(--violet);
+  --color-magenta: var(--magenta);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+}
+
+:root {
+  --canvas: oklch(16% 0.022 278);
+  --ink: oklch(97.5% 0.006 92);
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --surface: oklch(19% 0.024 278);
+  --secondary: oklch(24.5% 0.03 278);
+  --muted: oklch(24.5% 0.03 278);
+  --muted-foreground: oklch(76% 0.02 278);
+  --destructive: oklch(70% 0.2 25);
+  --border: oklch(97.5% 0.006 92 / 0.18);
+  --rule: oklch(97.5% 0.006 92 / 0.1);
+  --input: oklch(97.5% 0.006 92 / 0.22);
+  --ring: oklch(72% 0.19 264);
+
+  --blue: oklch(72% 0.18 258);
+  --violet: oklch(70% 0.2 300);
+  --magenta: oklch(72% 0.22 348);
+  --ok: oklch(78% 0.16 160);
+  --warn: oklch(82% 0.15 85);
+
+  --spectrum: linear-gradient(
+    100deg,
+    var(--blue) 0%,
+    var(--violet) 48%,
+    var(--magenta) 100%
+  );
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-rule);
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: oklch(16% 0.022 278);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+@utility spectrum-text {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility spectrum-bg {
+  background: var(--spectrum);
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility shell {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 84rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Syntax highlighting tokens for the code renderer */
+@utility tok-cmd {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+@utility tok-num {
+  color: var(--color-magenta);
+}
+@utility tok-kw {
+  color: var(--color-violet);
+}
+@utility tok-prompt {
+  color: var(--color-muted-foreground);
+  user-select: none;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes relay-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility display-big {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
+  font-size: clamp(2.25rem, 6.6vw, 5rem);
+  text-transform: uppercase;
+}
+
+@keyframes spectrum-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.spectrum-text,
+.spectrum-bg {
+  background-size: 220% 100%;
+  animation: spectrum-drift 9s ease-in-out infinite alternate;
+}
+
+@utility spectrum-rule {
+  height: 2px;
+  width: 100%;
+  background-image: var(--spectrum);
+  background-size: 220% 100%;
+  animation: spectrum-drift 9s ease-in-out infinite alternate;
+}
+
+@utility grid-field {
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
+    #000 20%,
+    transparent 80%
+  );
+}
+
+@utility chroma {
+  text-shadow:
+    -0.02em 0 0 oklch(72% 0.18 258 / 0.55),
+    0.02em 0 0 oklch(72% 0.22 348 / 0.55);
+  animation: chroma-jitter 5s steps(1) infinite;
+}
+
+@keyframes chroma-jitter {
+  0%,
+  92%,
+  100% {
+    text-shadow:
+      -0.02em 0 0 oklch(72% 0.18 258 / 0.55),
+      0.02em 0 0 oklch(72% 0.22 348 / 0.55);
+  }
+  94% {
+    text-shadow:
+      -0.08em 0 0 oklch(72% 0.18 258 / 0.8),
+      0.07em 0 0 oklch(72% 0.22 348 / 0.8);
+  }
+  96% {
+    text-shadow:
+      0.06em 0 0 oklch(72% 0.18 258 / 0.7),
+      -0.05em 0 0 oklch(72% 0.22 348 / 0.7);
+  }
+}
+
+@utility marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 34s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track-rev {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-rev 30s linear infinite;
+}
+
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@utility ghost-numeral {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(7rem, 20vw, 18rem);
+  line-height: 0.72;
+  color: transparent;
+  -webkit-text-stroke: 1.5px oklch(97.5% 0.006 92 / 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+@utility pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 oklch(72% 0.22 348 / 0.6);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 7px oklch(72% 0.22 348 / 0);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- Device wall ---------- */
+@keyframes device-blink {
+  0%,
+  82% {
+    opacity: 1;
+  }
+  83%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes device-sweep {
+  0%,
+  70% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  92% {
+    opacity: 0.9;
+    transform: translateY(100%);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@utility device-sweep {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--color-violet) 45%, transparent),
+    transparent
+  );
+  animation: device-sweep 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-sweep {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ---------- Device scan line ---------- */
+@keyframes scan-line {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1000%);
+    opacity: 0;
+  }
+}
+
+@utility scan-line {
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--color-magenta) 80%, transparent),
+    transparent
+  );
+  animation: scan-line 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-padding-top: 3.6rem;
+}
+
+/* Draw the listening frame before hydration. With scripting off the
+   static page stays visible. Once interactive the native dialog owns focus. */
+html[data-intro],
+html:has(.intro[open]) {
+  overflow: hidden;
+}
+html[data-intro] #product {
+  z-index: 80;
+}
+html[data-intro] .intro {
+  display: block;
+}
+html[data-intro] #relay-terminal-slot > .terminal {
+  visibility: hidden;
+}
+
+.intro-grid {
+  grid-auto-flow: dense;
+  grid-template-rows: repeat(8, calc((100% - 7 * 0.375rem) / 8));
+  grid-auto-rows: 0;
+}
+
+@media (height < 680px) {
+  .intro-hole {
+    grid-row: 3 / 7;
+  }
+  .intro-actions {
+    padding-block: 0.5rem;
+  }
+  .intro-actions button {
+    min-height: 2.5rem;
+  }
+  .intro .terminal pre {
+    font-size: 0.625rem;
+    line-height: 1rem;
+  }
+}
+
+@media (height < 400px) {
+  .intro-hole {
+    grid-row: 3 / 7;
+    height: calc(100dvh - 9rem);
+    align-self: center;
+    margin-top: -1rem;
+  }
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

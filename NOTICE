@@ -9,6 +9,13 @@ implementation tasks and verification scenarios.
 The homepage screenshots and recording in Plan/references/homepage
 show the public Relay website rendered from the same revision.
 
+The homepage in apps/web adapts sites/public from the same Relay revision.
+Changes include the intro and mobile layout, local font loading, preview
+text, navigation and browser tests. Modified source files are marked.
+
+Inter and JetBrains Mono are distributed under the SIL Open Font License.
+Their individual notices and licence texts are in apps/web/public/licenses.
+
 Original Relay attribution
 Relay
 Copyright 2026 Acme Systems LTD

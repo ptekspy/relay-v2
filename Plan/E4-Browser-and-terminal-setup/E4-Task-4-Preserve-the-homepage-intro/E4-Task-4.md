@@ -39,6 +39,8 @@ Open a fresh phone viewport. Let all devices attach and wait another five second
 
 Link the comparison screenshots, one continuous recording, browser version and test commands. Explain any intentional visual differences. Include the first frame and the transition in review. A screenshot of the final page alone cannot verify this task.
 
+The [intro](../../../apps/web/components/relay/RelayStage.tsx) is implemented for the public homepage. Run the [browser tests](../../../apps/web/tests/homepage.spec.ts) using the [root commands](../../../README.md) to regenerate the desktop and phone comparisons. Verified on Linux with Chrome 158 at 1440 × 900 and emulated touch at 390 × 844. The status wraps on small screens. Navigation uses sections and GitHub, and the install instructions run the homepage preview. The gateway and setup routes are still outside this build. Leave final sign-off open until the full prerequisite and release evidence are integrated.
+
 ### Direct dependants
 
 - [E25-T4 · Qualify the offline local preview](../../E25-Compatibility-performance-and-release-checks/E25-Task-4-Qualify-the-offline-local-preview/E25-Task-4.md)
