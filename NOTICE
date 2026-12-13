@@ -1,0 +1,13 @@
+Relay v2
+Copyright 2026 Relay v2 contributors
+
+The implementation plan adapts the product specification and user journeys
+of Relay, revision 684be02766b3a34e729116b9a57dfa22b5f16dc7.
+The plan reorganizes those materials into milestones, dependencies,
+implementation tasks and verification scenarios.
+
+Original Relay attribution
+Relay
+Copyright 2026 Acme Systems LTD
+
+This product includes software developed by Acme Systems LTD.
